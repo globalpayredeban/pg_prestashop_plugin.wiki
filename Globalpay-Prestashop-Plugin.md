@@ -1,0 +1,36 @@
+# Globalpay Payment Gateway Plugin para Prestashop
+
+## 1.- Prerrequisitos
+### 1.1.- XAMPP, LAMPP, MAMPP, Bitnami o cualquier entorno de desarrollo PHP
+- XAMPP: https://www.apachefriends.org/download.html
+- LAMPP: https://www.apachefriends.org/download.html
+- MAMPP: https://www.mamp.info/en/mac/
+- Bitnami: https://bitnami.com/stack/prestashop
+### 1.2.- Prestashop
+Si ya instaló la opción Bitnami, estos pasos se pueden omitir.
+
+Prestashop es una solución de comercio electrónico desarrollada en PHP. La última versión estable es la 1.7.X.
+- Descarga: https://www.prestashop.com/en/download
+- Guia de Instalación: https://www.prestashop.com/es/blog/como-instalar-prestashop-la-guia-completa
+
+## 2.- Git Repository
+Puede descargar la versión estable actual desde: https://github.com/globalpayredeban/pg_prestashop_plugin/releases
+
+## 3.- Instalación del Plugin en Prestashop
+1. Primero, necesitamos descargar la versión estable actual del Globalpay Prestashop Plugin del paso anterior.
+2. Necesitamos iniciar sesión en nuestra página de administración de Prestashop.
+3. Ahora hacemos clic en **Mejoras -> Módulos -> Administrador de módulos**
+4. En el administrador de módulos hacemos clic en el botón **Subir un módulo**
+5. Hacemos clic en **seleccionar archivo** o podemos **Arrastrar** la carpeta del Globalpay Prestashop Plugin en formato .zip o .rar.
+6. Esperaremos hasta que la pantalla **Instalando módulo** cambie a **Módulo instalado!**. 
+7. Ahora podemos hacer clic en el botón **Configurar** que se muestra en la pantalla o en el botón **Configurar** que se muestra en la sección **Pago** en el **Administrador de módulos**.
+8. Dentro de las **Configuraciones de la pasarela de pago** necesitamos configurar o las credenciales de CLIENT/SERVER proporcionadas por **Globalpay**, podemos seleccionar el **Idioma de pago** que se mostrará al usuario, también debemos seleccionar un **Entorno**, de forma predeterminada, STG (Staging) está configurado.
+9. ¡Felicitaciones! Ahora tenemos el Globalpay Prestashop Plugin configurado correctamente.
+
+## 4.- Considerations and Comments
+### 4.1.- Reembolsos
+- La versión del plugin **1.0.0** no soporta **Reembolsos parciales** de Prestashop. Sin embargo, el complemento admite **Reembolsos estándar** de Prestashop.
+- El **Reembolso estándar** se puede interpretar como un reembolso parcial por parte de Globalpay, el éxito de la operación depende de que la red de pago configurada acepte reembolsos parciales.
+### 4.2.- Webhook
+- El Globalpay Prestashop Plugin tiene un webhook interno para mantener actualizados los estados de las transacciones entre Prestashop y Globalpay.
+- El webhook está ubicado en **http://{my_store}/prestashop/es/module/pg_prestashop_plugin/webhook**, esta URL se configurará en las credenciales CLIENT/SERVER.
