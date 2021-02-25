@@ -18,14 +18,16 @@ Puede descargar la versión estable actual desde: https://github.com/globalpayre
 
 ## 3.- Instalación del Plugin en Prestashop
 1. Primero, necesitamos descargar la versión estable actual del Globalpay Prestashop Plugin del paso anterior.
-2. Necesitamos iniciar sesión en nuestra página de administración de Prestashop.
-3. Ahora hacemos clic en **Mejoras -> Módulos -> Administrador de módulos**
-4. En el administrador de módulos hacemos clic en el botón **Subir un módulo**
-5. Hacemos clic en **seleccionar archivo** o podemos **Arrastrar** la carpeta del Globalpay Prestashop Plugin en formato .zip o .rar.
-6. Esperaremos hasta que la pantalla **Instalando módulo** cambie a **Módulo instalado!**. 
-7. Ahora podemos hacer clic en el botón **Configurar** que se muestra en la pantalla o en el botón **Configurar** que se muestra en la sección **Pago** en el **Administrador de módulos**.
-8. Dentro de las **Configuraciones de la pasarela de pago** necesitamos configurar o las credenciales de CLIENT/SERVER proporcionadas por **Globalpay**, podemos seleccionar el **Idioma de pago** que se mostrará al usuario, también debemos seleccionar un **Entorno**, de forma predeterminada, STG (Staging) está configurado.
-9. ¡Felicitaciones! Ahora tenemos el Globalpay Prestashop Plugin configurado correctamente.
+2. Prestashop necesita que la carpeta se llame **pg_prestashop_plugin**, por lo que necesitamos extraer la carpeta **pg_prestashop_plugin_1.0.0** del archivo zip y cambiarle el nombre a **pg_prestashop_plugin**.
+3. Con nuestra carpeta correctamente nombrada, comprimimos la carpeta nuevamente para tener **pg_prestashop_plugin.zip**
+4. Necesitamos iniciar sesión en nuestra página de administración de Prestashop.
+5. Ahora hacemos clic en **Mejoras -> Módulos -> Administrador de módulos**
+6. En el administrador de módulos hacemos clic en el botón **Subir un módulo**
+7. Hacemos clic en **seleccionar archivo** o podemos **Arrastrar** la carpeta del Globalpay Prestashop Plugin en formato .zip o .rar.
+8. Esperaremos hasta que la pantalla **Instalando módulo** cambie a **Módulo instalado!**. 
+9. Ahora podemos hacer clic en el botón **Configurar** que se muestra en la pantalla o en el botón **Configurar** que se muestra en la sección **Pago** en el **Administrador de módulos**.
+10. Dentro de las **Configuraciones de la pasarela de pago** necesitamos configurar o las credenciales de CLIENT/SERVER proporcionadas por **Globalpay**, podemos seleccionar el **Idioma de pago** que se mostrará al usuario, también debemos seleccionar un **Entorno**, de forma predeterminada, STG (Staging) está configurado.
+11. ¡Felicitaciones! Ahora tenemos el Globalpay Prestashop Plugin configurado correctamente.
 
 ## 4.- Considerations and Comments
 ### 4.1.- Reembolsos
