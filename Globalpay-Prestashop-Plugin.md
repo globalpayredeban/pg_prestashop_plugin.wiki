@@ -26,13 +26,28 @@ Puede descargar la versión estable actual desde: https://github.com/globalpayre
 7. Hacemos clic en **seleccionar archivo** o podemos **Arrastrar** la carpeta del Globalpay Prestashop Plugin en formato .zip o .rar.
 8. Esperaremos hasta que la pantalla **Instalando módulo** cambie a **Módulo instalado!**. 
 9. Ahora podemos hacer clic en el botón **Configurar** que se muestra en la pantalla o en el botón **Configurar** que se muestra en la sección **Pago** en el **Administrador de módulos**.
-10. Dentro de las **Configuraciones de la pasarela de pago** necesitamos configurar o las credenciales de CLIENT/SERVER proporcionadas por **Globalpay**, podemos seleccionar el **Idioma de pago** que se mostrará al usuario, también debemos seleccionar un **Entorno**, de forma predeterminada, STG (Staging) está configurado.
+10. Dentro de las **Configuraciones de la pasarela de pago** necesitamos configurar o las credenciales de CLIENT/SERVER proporcionadas por **Globalpay**, podemos seleccionar el **Idioma de pago** que se mostrará al usuario, también debemos seleccionar un **Entorno**, de forma predeterminada, Pruebas (Staging) está configurado.
 11. ¡Felicitaciones! Ahora tenemos el Globalpay Prestashop Plugin configurado correctamente.
 
 ## 4.- Considerations and Comments
 ### 4.1.- Reembolsos
 - La versión del plugin **1.0.0** no soporta **Reembolsos parciales** de Prestashop. Sin embargo, el complemento admite **Reembolsos estándar** de Prestashop.
 - El **Reembolso estándar** se puede interpretar como un reembolso parcial por parte de Globalpay, el éxito de la operación depende de que la red de pago configurada acepte reembolsos parciales.
-### 4.2.- Webhook
-- El Globalpay Prestashop Plugin tiene un webhook interno para mantener actualizados los estados de las transacciones entre Prestashop y Globalpay.
-- El webhook está ubicado en **http://{my_store}/prestashop/es/module/pg_prestashop_plugin/webhook**, esta URL se configurará en las credenciales CLIENT/SERVER.
+## 4.- Considerations and Comments
+### 4.1.- Reembolsos
+- La versión del plugin **2.0.0** no soporta **Reembolsos parciales** de Prestashop. Sin embargo, el complemento admite **Reembolsos estándar** de Prestashop.
+- El **Reembolso estándar** se puede interpretar como un reembolso parcial por parte de Globalpay, el éxito de la operación depende de que la red de pago configurada acepte reembolsos parciales.
+### 4.2. Webhook
+El Globalpay Prestashop Plugin tiene un webhook interno para mantener actualizados los estados de las transacciones entre Prestashop y Globalpay. Debe seguir los siguientes pasos para configurar el webhook:
+1. Inicie sesión en el Back-office de Prestashop.
+2. Vaya a Parámetros avanzados -> Opciones del menú Servicios web para abrir la página Servicios web.
+3. Redirigirá a la página de Servicios Web que tiene la lista de servicios Web disponibles y el formulario de configuración para configurar el servicio.
+4. Necesitamos habilitar el campo llamado **Habilitar el servicio web Prestashop**.
+5. Haga clic en el botón **Guardar**.
+6. Haga clic en el botón **Agregar nueva clave de servicio web** para agregar una nueva clave de servicio web para acceder solo a ciertos recursos de la tienda Prestashop.
+7. Necesitamos configurar la **Clave**, esta es una clave única. Puede ingresarlo manualmente o hacer clic en el botón Generar para generar una clave aleatoria para el servicio web.
+8. También configuramos la **Descripción de la clave**, puede proporcionar la descripción con respecto a la clave para una mejor comprensión.
+9. Estableceremos **Estado** en Habilitar para proporcionar una concesión para acceder a los datos utilizando la clave.
+10. Finalmente, necesitamos configurar el campo **Permiso** para proporcionar el permiso para acceder a los datos usando la clave determinada. Aquí tenemos que buscar el recurso llamado **globalpaywebhook** y seleccionar la casilla de verificación **Agregar (POST)**.
+11. El webhook está ubicado en **https://{mystoreurl}/api/globalpaywebhook?ws_key=KEY_GENERATED_ON_STEP_6**.
+12. Debe proporcionar esta URL a su agente de Globalpay.
